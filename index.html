@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><title>רישום הוצאה</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; manifest-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="theme-color" content="#F3F1EC">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="רישום הוצאה">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="style.css">
+</head><body><main><h1>רישום הוצאה</h1><p id="need" role="status">טוען…</p><form id="f" novalidate hidden>
+<div class="f" id="w-amount"><label for="amount">סכום בשקלים</label><input type="text" id="amount" inputmode="decimal" autocomplete="off" dir="ltr" style="text-align:right" aria-describedby="e-amount"><div class="e" id="e-amount" role="alert"></div></div>
+<fieldset id="w-method"><legend>אמצעי תשלום</legend><div class="chs" id="methods"></div><div class="e" id="e-method" role="alert"></div></fieldset>
+<fieldset id="w-payer"><legend>מי שילם</legend><div class="chs" id="payers"></div><div class="e" id="e-payer" role="alert"></div></fieldset>
+<div class="f" id="w-desc"><label for="desc">על מה שולם</label><input type="text" id="desc" maxlength="200" autocomplete="off" dir="auto" aria-describedby="e-desc"><div class="e" id="e-desc" role="alert"></div></div>
+<fieldset id="w-date"><legend>תאריך התשלום</legend><div class="date"><label>יום<input type="text" id="dd" inputmode="numeric" maxlength="2" autocomplete="off"></label><label>חודש<input type="text" id="mm" inputmode="numeric" maxlength="2" autocomplete="off"></label><label>שנה<input type="text" id="yy" inputmode="numeric" maxlength="4" autocomplete="off"></label></div>
+<div class="qs"><button type="button" class="b" id="today">היום</button><button type="button" class="b" id="yest">אתמול</button></div><div class="e" id="e-date" role="alert"></div></fieldset>
+<div class="f" id="w-cat"><label for="cat">סעיף (לא חובה)</label><select id="cat"><option value="">לפי התיאור</option></select></div>
+<button type="submit" id="save">שמירה</button><div id="msg" role="status"></div></form></main>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">הרישום לא נשמר</h2><p id="dm"></p><button type="button" class="b" id="dc">סגירה</button></dialog>
+<script src="app.js"></script></body></html>
