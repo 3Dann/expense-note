@@ -20,7 +20,7 @@
     var who = val("payer") || d.payers[L[2] - 1] || "", how = val("method"), cat = $("cat").value; D = d;
     $("methods").textContent = ""; $("payers").textContent = ""; while ($("cat").options.length > 1) $("cat").remove(1);
     chips("methods", "method", d.methods, how); chips("payers", "payer", d.payers, who);
-    d.cats.forEach(function (c) { var o = document.createElement("option"); o.textContent = c; o.value = c; $("cat").appendChild(o); }); $("cat").value = cat; if (!$("cat").value) $("cat").value = "";
+    d.cats.slice().sort(function (a, b) { return a.localeCompare(b, "he", { numeric: true }); }).forEach(function (c) { var o = document.createElement("option"); o.textContent = c; o.value = c; $("cat").appendChild(o); }); $("cat").value = cat; if (!$("cat").value) $("cat").value = "";
     need("");
   }
   function good(d) { return d && [d.payers, d.methods, d.cats].every(Array.isArray) ? d : null; }
