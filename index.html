@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; manifest-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="theme-color" content="#F3F1EC">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="רישום הוצאה">
-<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="style.css">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="style.css?v=3">
 </head><body><main><h1>רישום הוצאה</h1><p id="need" role="status">טוען…</p><form id="f" novalidate hidden>
 <div class="f" id="w-amount"><label for="amount">סכום בשקלים</label><input type="text" id="amount" inputmode="decimal" autocomplete="off" dir="ltr" style="text-align:right" aria-describedby="e-amount"><div class="e" id="e-amount" role="alert"></div></div>
 <fieldset id="w-method"><legend>אמצעי תשלום</legend><div class="chs" id="methods"></div><div class="e" id="e-method" role="alert"></div></fieldset>
@@ -12,7 +12,9 @@
 <div class="f" id="w-desc"><label for="desc">על מה שולם</label><input type="text" id="desc" maxlength="200" autocomplete="off" dir="auto" aria-describedby="e-desc"><div class="e" id="e-desc" role="alert"></div></div>
 <fieldset id="w-date"><legend>תאריך התשלום</legend><div class="date"><label>יום<input type="text" id="dd" inputmode="numeric" maxlength="2" autocomplete="off"></label><label>חודש<input type="text" id="mm" inputmode="numeric" maxlength="2" autocomplete="off"></label><label>שנה<input type="text" id="yy" inputmode="numeric" maxlength="4" autocomplete="off"></label></div>
 <div class="qs"><button type="button" class="b" id="today">היום</button><button type="button" class="b" id="yest">אתמול</button></div><div class="e" id="e-date" role="alert"></div></fieldset>
-<div class="f" id="w-cat"><label for="cat">סעיף (לא חובה)</label><select id="cat"><option value="">לפי התיאור</option></select></div>
+<div class="f" id="w-cat"><label for="cat" id="cl">סעיף (לא חובה)</label><select id="cat"><option value="">לפי התיאור</option></select><button type="button" id="catb" aria-haspopup="dialog" aria-labelledby="cl catt" hidden><span id="catt">לפי התיאור</span></button></div>
 <button type="submit" id="save">שמירה</button><div id="msg" role="status"></div></form></main>
 <dialog id="dlg" aria-labelledby="dt"><h2 id="dt">הרישום לא נשמר</h2><p id="dm"></p><button type="button" class="b" id="dc">סגירה</button></dialog>
-<script src="app.js"></script></body></html>
+<dialog id="cdlg" aria-labelledby="ct"><div class="ch0"><h2 id="ct" tabindex="-1" autofocus>בחירת סעיף</h2><button type="button" class="b" id="cx">סגירה</button></div>
+<input type="text" id="cq" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" dir="auto" placeholder="חיפוש סעיף" aria-label="חיפוש סעיף"><p id="cn" role="status"></p><ul id="cu"></ul></dialog>
+<script src="app.js?v=3"></script></body></html>

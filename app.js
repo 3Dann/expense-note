@@ -20,8 +20,35 @@
     var who = val("payer") || d.payers[L[2] - 1] || "", how = val("method"), cat = $("cat").value; D = d;
     $("methods").textContent = ""; $("payers").textContent = ""; while ($("cat").options.length > 1) $("cat").remove(1);
     chips("methods", "method", d.methods, how); chips("payers", "payer", d.payers, who);
-    d.cats.slice().sort(function (a, b) { return a.localeCompare(b, "he", { numeric: true }); }).forEach(function (c) { var o = document.createElement("option"); o.textContent = c; o.value = c; $("cat").appendChild(o); }); $("cat").value = cat; if (!$("cat").value) $("cat").value = "";
+    d.cats.slice().sort(function (a, b) { return a.localeCompare(b, "he", { numeric: true }); }).forEach(function (c) { var o = document.createElement("option"); o.textContent = c; o.value = c; $("cat").appendChild(o); }); $("cat").value = cat; if (!$("cat").value) $("cat").value = ""; paint();
     need("");
+  }
+  // בחירת סעיף עם חיפוש. הבחירה עצמה נשמרת בשדה הרגיל; בדפדפן ישן, או בדף ישן שנשמר בטלפון, השדה הרגיל נשאר
+  var rich = !!$("catb") && typeof HTMLDialogElement === "function";
+  function paint() { if (rich) $("catt").textContent = $("cat").options[$("cat").selectedIndex].textContent; }
+  function plain(t) { return t.toLowerCase().replace(/["'׳״„”.,()\-–]/g, "").replace(/\s+/g, " ").trim(); }
+  function found() {
+    var q = plain($("cq").value), all = Array.prototype.slice.call($("cat").options);
+    if (!q) return all;
+    function rank(o) { var n = plain(o.textContent); return n.indexOf(q) === 0 ? 0 : n.indexOf(" " + q) >= 0 ? 1 : n.indexOf(q) >= 0 ? 2 : 9; }
+    return all.map(function (o, i) { return [rank(o), i, o]; }).filter(function (x) { return x[0] < 9; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
+  }
+  function drawCats() {
+    var l = found(); $("cu").textContent = ""; $("cn").textContent = l.length ? "" : "אין סעיף מתאים. אפשר לסגור, ולהשאיר „לפי התיאור”.";
+    l.forEach(function (o) { var li = document.createElement("li"), b = document.createElement("button"); b.type = "button"; b.textContent = o.textContent; if (o.selected) b.setAttribute("aria-current", "true");
+      b.onclick = function () { pickCat(o.value); }; li.appendChild(b); $("cu").appendChild(li); });
+    $("cu").scrollTop = 0;
+  }
+  function pickCat(v) { $("cat").value = v; paint(); history.back(); }
+  function fit() { if (rich && $("cdlg").open && window.visualViewport) { $("cdlg").style.height = visualViewport.height + "px"; $("cdlg").style.top = visualViewport.offsetTop + "px"; } }   // המקלדת אינה מכסה את הרשימה
+  if (rich) {
+    $("cat").hidden = true; $("catb").hidden = false;
+    $("catb").onclick = function () { $("cq").value = ""; drawCats(); history.pushState({ cats: 1 }, ""); $("cdlg").showModal(); fit(); var s = $("cu").querySelector("[aria-current]"); if (s) s.scrollIntoView({ block: "center" }); };
+    window.addEventListener("popstate", function () { if ($("cdlg").open) { $("cdlg").close(); $("catb").focus({ preventScroll: true }); } });        // גם כפתור החזרה של הטלפון סוגר את הרשימה בלבד
+    $("cx").onclick = function () { history.back(); }; $("cdlg").oncancel = function (ev) { ev.preventDefault(); history.back(); };
+    $("cq").oninput = drawCats;
+    $("cq").onkeydown = function (ev) { if (ev.key !== "Enter") return; ev.preventDefault(); var l = found(); if ($("cq").value.trim() && l.length === 1) pickCat(l[0].value); else $("cq").blur(); };
+    if (window.visualViewport) { visualViewport.addEventListener("resize", fit); visualViewport.addEventListener("scroll", fit); }
   }
   function good(d) { return d && [d.payers, d.methods, d.cats].every(Array.isArray) ? d : null; }
   var L = link();
@@ -62,7 +89,7 @@
     var timer = setTimeout(function () { if (n !== attempt) return; done(n + 1); fail("לא התקבל אישור מגוגל. ייתכן שאין חיבור לאינטרנט. הפרטים נשארו בדף, ואפשר ללחוץ שוב על „שמירה”. אותו רישום לא יישמר פעמיים."); }, 30000);
     post(x, function () {
       if (n !== attempt) return; clearTimeout(timer); done(n); sent = "";
-      $("amount").value = ""; $("desc").value = ""; $("cat").value = ""; var r = document.querySelector("input[name=method]:checked"); if (r) r.checked = false; touched = false; setDay(0);
+      $("amount").value = ""; $("desc").value = ""; $("cat").value = ""; paint(); var r = document.querySelector("input[name=method]:checked"); if (r) r.checked = false; touched = false; setDay(0);
       $("msg").className = "ok"; $("msg").textContent = "נשמר: " + x.desc + ", " + x.amount + " ש״ח"; $("msg").scrollIntoView({ block: "nearest" });
     }, function (z) {
       if (n !== attempt) return; clearTimeout(timer); done(n); fail((z ? "גוגל דיווחה: " + z : "השמירה לא אושרה. ייתכן שאין חיבור לאינטרנט.") + " הפרטים נשארו בדף, ואפשר ללחוץ שוב על „שמירה”. אותו רישום לא יישמר פעמיים.");

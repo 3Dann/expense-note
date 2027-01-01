@@ -22,4 +22,13 @@ input[type=text], select { inline-size: 100%; min-block-size: 50px; padding: 8px
 #msg { min-block-size: 30px; margin-block-start: 14px; text-align: center; font-weight: 600; } #msg.ok { padding: 10px; border-radius: 12px; background: var(--ok); color: var(--ok-t); }
 .e { color: var(--err-t); font-weight: 600; margin-block-start: 6px; } .bad input[type=text] { border-color: var(--err-t); border-width: 2px; }
 dialog { border: 0; border-radius: 18px; padding: 20px; inline-size: min(88vw, 420px); margin: auto; } dialog::backdrop { background: rgba(38,34,31,.5); } dialog h2 { margin: 0 0 8px; color: var(--err-t); font-size: 20px; } dialog .b { inline-size: 100%; }
+#catb { display: flex; justify-content: space-between; align-items: center; inline-size: 100%; min-block-size: 50px; padding: 8px 14px; border: 1.5px solid var(--border); border-radius: 12px; background: #fff; text-align: start; }
+#catb::after { content: ""; flex: none; border: 6px solid transparent; border-block-start: 8px solid var(--pine); border-block-end: 0; }
+#cdlg { position: fixed; inset: 0 0 auto 0; margin: 0 auto; inline-size: 100%; max-inline-size: 520px; block-size: 100%; max-block-size: none; border-radius: 0; padding: calc(12px + env(safe-area-inset-top)) 16px 0; background: var(--bg); overflow: hidden; }
+#cdlg[open] { display: flex; flex-direction: column; } #cdlg h2 { margin: 0; color: var(--pine-d); outline: none; }
+.ch0 { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-block-end: 14px; } #cdlg .ch0 .b { inline-size: auto; min-block-size: 44px; padding-inline: 20px; }
+#cn { margin: 0; padding: 14px 4px; color: var(--muted); } #cn:empty { padding: 5px; }
+#cu { flex: 1; min-block-size: 0; overflow-y: auto; overscroll-behavior: contain; list-style: none; margin: 0 -16px; padding: 0 16px calc(20px + env(safe-area-inset-bottom)); }
+#cu button { inline-size: 100%; min-block-size: 52px; padding: 8px 14px; border: 0; border-block-end: 1px solid #DDD6CB; background: none; text-align: start; }
+#cu [aria-current] { border-radius: 12px; background: var(--pine); color: #fff; font-weight: 600; }
 #need { padding: 16px; border-radius: 14px; background: #FAEED3; color: #6B470C; font-weight: 600; }
